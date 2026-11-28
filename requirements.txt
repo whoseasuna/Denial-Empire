@@ -1,0 +1,10 @@
+# Python 3.11+ (verified signatures against instagrapi 3.2.22)
+instagrapi==3.2.22
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+SQLAlchemy>=2.0,<3
+psycopg2-binary>=2.9,<3
+cryptography>=42,<51
+bcrypt>=4.0
+python-multipart>=0.0.9
+pydantic>=2.12.5,<3

@@ -1,0 +1,41 @@
+# Render.com Blueprint for Denial Empire
+# One web service serves BOTH the frontend (/) and the API (/api).
+# Secrets are filled in the Render dashboard (sync: false) — never commit them.
+# DATABASE_URL comes from the managed Postgres database, so website users,
+# Instagram accounts and encrypted sessions survive web-service redeploys.
+databases:
+  - name: denial-empire-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: denial-empire
+    runtime: python3
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    numInstances: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: SECRET_KEY
+        sync: false
+      - key: FERNET_KEY
+        sync: false
+      - key: PANEL_USERNAME
+        sync: false
+      - key: PANEL_PASSWORD
+        sync: false
+      - key: SESSION_SECURE
+        value: "1"
+      - key: DATA_DIR
+        value: /app/data
+      - key: DATABASE_URL
+        fromDatabase:
+          name: denial-empire-db
+          property: connectionString
